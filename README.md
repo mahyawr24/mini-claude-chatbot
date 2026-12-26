@@ -1,5 +1,7 @@
 # Mini Claude — Persian Rule-Based Chatbot
 
+[![Python CI](https://github.com/mahyawr24/mini-claude-chatbot/actions/workflows/python-ci.yml/badge.svg)](https://github.com/mahyawr24/mini-claude-chatbot/actions/workflows/python-ci.yml)
+
 A Persian-language rule-based chatbot built with Python. The project explores intent matching, text normalization, conversational state, API integration, and a desktop interface.
 
 <p align="left">
