@@ -6,8 +6,22 @@ env/
 # Python bytecode and cache
 __pycache__/
 *.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Local conversation logs
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Local databases and conversation data
+*.sqlite
+*.sqlite3
+*.db
 conversation_log.txt
 
 # Editor and operating-system files
