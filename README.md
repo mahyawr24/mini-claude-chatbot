@@ -1,271 +1,174 @@
 # Mini Claude — Persian Rule-Based Chatbot
 
-<p align="center">
-  <a href="#english">English</a> •
-  <a href="#فارسی">فارسی</a>
+A Persian-language rule-based chatbot built with Python. The project explores intent matching, text normalization, conversational state, API integration, and a desktop interface.
+
+<p align="left">
+  <img src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white" alt="Python 3.9+">
+  <img src="https://img.shields.io/badge/License-MIT-2ea44f" alt="MIT License">
 </p>
 
-![Python](https://img.shields.io/badge/Python-3.9%2B-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
+## Overview
 
----
+Mini Claude receives Persian messages, normalizes the text, matches user input against predefined intent patterns using `difflib`, and generates an appropriate response. It also includes a weather API integration and conversation-level name memory.
 
-<a id="english"></a>
-## 🇬🇧 English
+## Features
 
-Final project for the Programming Languages Lab course — Language chosen: **Python**
+- 37 intents with more than 240 sentence patterns
+- Approximate string matching with Python's `difflib`
+- Persian / Arabic character normalization
+- Conversation state for remembering the user's name
+- Weather lookup through wttr.in
+- Basic emotion-oriented responses
+- Tkinter graphical interface and command-line interface
+- Conversation logging
 
-### Introduction
+## Concepts demonstrated
 
-**Mini Claude** is a Persian-language rule-based chatbot that receives a user's message, detects
-their intent using approximate string matching (`difflib`), and returns an appropriate response.
-The bot is also connected to a real weather API and can remember the user's name throughout the
-conversation.
+- Object-oriented programming
+- Dictionaries, lists, and JSON data
+- Text processing and regular expressions
+- Approximate string matching
+- File I/O and exception handling
+- HTTP requests and external API integration
+- GUI event handling with Tkinter
 
-### Features
+## Project structure
 
-- 🎯 **37 different intents** with 240+ sentence patterns (greetings, jokes, poetry, sports, emotion detection, and more)
-- 🧠 **Conversation memory** — remembers the user's name during the chat
-- 🌦️ **Real weather API integration** (wttr.in) with full error handling
-- 😊 **User emotion detection** (happiness, sadness, upset, anger) with empathetic responses
-- 🎬 **Movie, series, and book recommendations** (10 items each)
-- 🔤 **Arabic/Persian keyboard normalization** and repeated-character collapsing
-- 🖥️ **Graphical interface with Tkinter** (solves the Persian text rendering issue in terminals)
-
-### Why Python?
-
-- Simple, readable syntax, well suited for educational projects
-- Powerful standard library (`json`, `difflib`, `re`, `datetime`, `os`) with no third-party packages needed for most features
-- Fast development and easy testing
-- Rich ecosystem for tasks like API integration (`requests`) and GUI development (`tkinter`)
-
-### Project Structure
-
-```
-chatbot_project/
-│
-├── main.py             # Application entry point (command-line interface)
-├── gui.py                # Graphical interface with Tkinter (recommended)
-├── chatbot.py              # Main ChatBot class and intent-detection logic
-├── text_processor.py         # Text cleaning, normalization, and name extraction
-├── logger.py                   # Conversation history logging
-├── intents.json                  # Knowledge base (37 intents, 240+ patterns and responses)
-├── requirements.txt                 # Dependencies
-├── .gitignore                         # Files/folders ignored by Git
-├── LICENSE                              # MIT License
-└── README.md                              # This file
+```text
+mini-claude-chatbot/
+├── chatbot.py
+├── gui.py
+├── main.py
+├── text_processor.py
+├── logger.py
+├── intents.json
+├── requirements.txt
+├── LICENSE
+└── README.md
 ```
 
-### Installation & Setup
+## Requirements
+
+- Python 3.9 or newer
+- pip
+- Internet connection for the weather feature
+
+## Installation
 
 ```bash
-# Clone the repository
-git clone <your-github-repo-url>
-cd chatbot_project
+git clone https://github.com/mahyawr24/mini-claude-chatbot.git
+cd mini-claude-chatbot
+python -m venv .venv
+```
 
-# Create a virtual environment
-python -m venv venv
+Activate the virtual environment:
 
-# Activate it (Windows)
-venv\Scripts\activate
-# Activate it (macOS/Linux)
-source venv/bin/activate
+```bash
+# Linux / macOS
+source .venv/bin/activate
 
-# Install dependencies (requests library for the weather API)
-pip install -r requirements.txt
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
+```
 
-# Run the app (GUI version - recommended)
+Install dependencies:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+## Run
+
+Launch the graphical interface:
+
+```bash
 python gui.py
+```
 
-# Or run the command-line version
+Or run the command-line version:
+
+```bash
 python main.py
 ```
 
-### Usage Example
+## Example interaction
 
-```
+```text
 You: سلام
 Mini Claude: درود! امروز چه کاری از دستم برمیاد؟
 
 You: اسم من رضاست
-Mini Claude: خوشحالم که آشنا شدیم رضا! از این به بعد به اسمت صدات می‌زنم.
-
-You: امروز خیلی خوشحالم
-Mini Claude: وای چه خوب! خیلی خوشحالم که حالت خوبه. چی باعث این خوشحالی شده؟
-
-You: هوای تهران چطوره؟
-Mini Claude: وضعیت آب‌وهوای Tehran: صاف، دمای ۲۸ درجه سانتی‌گراد...
-
-You: خروج
+Mini Claude: خوشحالم که آشنا شدیم رضا!
 ```
 
-### Python Concepts Used
+## Limitations and possible improvements
 
-| Concept | Description |
-|---|---|
-| Object-Oriented Programming (OOP) | `ChatBot` and `ChatBotGUI` classes hold application state |
-| Dictionaries & Lists | `intents.json` data structure and conversation history |
-| Regular Expressions | Name extraction, text normalization, collapsing elongated letters |
-| difflib | Approximate matching of user sentences against known patterns |
-| File I/O | Reading `intents.json` and writing conversation logs |
-| Exception Handling | Handling missing files, invalid JSON, lost internet connection |
-| `datetime` module | Answering time and date questions |
-| `random` module | Randomly picking among multiple possible responses |
-| `requests` library + external API | Fetching real, live weather data from wttr.in |
-| `tkinter` | Building a full GUI with event handling |
+This is a rule-based educational project, not a generative AI assistant. Its responses depend on the intents and patterns defined in the project data.
 
-### Testing the Project
+Possible next steps include improving contextual follow-up handling, expanding automated tests, and integrating dedicated APIs for recommendations.
 
-```python
-from chatbot import ChatBot
+## Language
 
-bot = ChatBot()
-print(bot.best_response("سلام"))
-print(bot.best_response("اسم من علی است"))
-print(bot.best_response("ساعت چنده"))
-```
+The documentation includes English and Persian sections. Scroll down for the Persian version.
 
-### Future Improvements
+## License
 
-- Conversation context memory, so the bot can understand user corrections (e.g., "No, I meant Hamedan, not Tehran")
-- Connecting to a real movie/book API instead of a fixed list
-- Multi-language support
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
-### License
-
-This project is licensed under the [MIT License](LICENSE).
-
-### Author
+## Author
 
 Mahyar Shahlou
 
 ---
 
-<a id="فارسی"></a>
-## 🇮🇷 فارسی
-
-پروژه پایانی درس آزمایشگاه زبان‌های برنامه‌نویسی — زبان انتخابی: **پایتون**
+## فارسی
 
 ### معرفی
 
-**مینی کلود** یک چت‌بات فارسی‌زبان مبتنی بر قوانینه که پیام کاربر رو دریافت کرده، با استفاده از
-تطبیق تقریبی رشته‌ها (`difflib`) نیت (Intent) کاربر رو تشخیص می‌ده و پاسخ مناسب رو برمی‌گردونه.
-بات به یه API واقعی آب‌وهوا هم وصله و قابلیت به‌خاطر سپردن نام کاربر در طول مکالمه رو داره.
+مینی کلود یک چت‌بات فارسی مبتنی بر قوانین است. پیام کاربر را نرمال‌سازی می‌کند، نیت او را با تطبیق تقریبی الگوها تشخیص می‌دهد و پاسخ مناسب تولید می‌کند.
 
-### ویژگی‌ها
+### قابلیت‌ها
 
-- 🎯 **۳۷ نیت مختلف** با بیش از ۲۴۰ الگوی جمله (احوال‌پرسی، جوک، شعر، ورزش، تشخیص احساسات و...)
-- 🧠 **حافظه مکالمه** — به‌خاطر سپردن نام کاربر در طول گفتگو
-- 🌦️ **اتصال به API واقعی آب‌وهوا** (wttr.in) با مدیریت خطای کامل
-- 😊 **تشخیص احساسات کاربر** (خوشحالی، غم، ناراحتی، خشم) و پاسخ همدلانه متناسب
-- 🎬 **پیشنهاد فیلم، سریال و کتاب** (هرکدوم ۱۰ مورد)
-- 🔤 **نرمال‌سازی کیبورد عربی/فارسی** و جمع کردن حروف کشیده‌شده
-- 🖥️ **رابط گرافیکی با Tkinter** (راه‌حل مشکل نمایش فارسی در ترمینال)
+- ۳۷ نیت با بیش از ۲۴۰ الگوی جمله
+- تشخیص تقریبی ورودی با `difflib`
+- نرمال‌سازی حروف فارسی و عربی
+- نگهداری نام کاربر در طول مکالمه
+- دریافت وضعیت آب‌وهوا از wttr.in
+- پاسخ‌های ساده مبتنی بر تشخیص احساسات
+- رابط گرافیکی Tkinter و نسخه خط فرمان
+- ثبت تاریخچه مکالمات
 
-### چرا پایتون؟
+### نصب و اجرا
 
-- سینتکس ساده و خوانا، مناسب برای پروژه‌های آموزشی
-- کتابخانه‌های استاندارد قدرتمند (`json`, `difflib`, `re`, `datetime`, `os`) بدون نیاز به نصب پکیج جانبی برای اکثر قابلیت‌ها
-- امکان توسعه سریع و تست آسان
-- اکوسیستم غنی برای کارهایی مثل اتصال به API (`requests`) و رابط گرافیکی (`tkinter`)
-
-### ساختار پروژه
-
-```
-chatbot_project/
-│
-├── main.py             # نقطه شروع برنامه (رابط خط فرمان)
-├── gui.py                # رابط گرافیکی با Tkinter (پیشنهادی)
-├── chatbot.py              # کلاس اصلی ChatBot و منطق تشخیص نیت
-├── text_processor.py         # پاک‌سازی متن، نرمال‌سازی و استخراج نام کاربر
-├── logger.py                   # ثبت تاریخچه مکالمات در فایل
-├── intents.json                  # پایگاه دانش (۳۷ نیت، ۲۴۰+ الگو و پاسخ)
-├── requirements.txt                 # وابستگی‌ها
-├── .gitignore                         # فایل‌ها/پوشه‌های نادیده‌گرفته‌شده توسط Git
-├── LICENSE                              # مجوز MIT
-└── README.md                              # همین فایل
-```
-
-### نصب و راه‌اندازی
+ابتدا مخزن را دریافت و محیط مجازی را ایجاد کنید:
 
 ```bash
-# کلون کردن مخزن
-git clone <آدرس-مخزن-گیت‌هاب>
-cd chatbot_project
+git clone https://github.com/mahyawr24/mini-claude-chatbot.git
+cd mini-claude-chatbot
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
 
-# ساخت محیط مجازی
-python -m venv venv
+برای اجرای رابط گرافیکی:
 
-# فعال‌سازی (ویندوز)
-venv\Scripts\activate
-# فعال‌سازی (مک/لینوکس)
-source venv/bin/activate
-
-# نصب وابستگی‌ها (کتابخانه requests برای اتصال به API آب‌وهوا)
-pip install -r requirements.txt
-
-# اجرای برنامه (نسخه رابط گرافیکی - پیشنهادی)
+```bash
 python gui.py
+```
 
-# یا اجرای نسخه خط فرمان
+برای اجرای نسخه خط فرمان:
+
+```bash
 python main.py
 ```
 
-### نحوه استفاده
+### مفاهیم استفاده‌شده
 
-پس از اجرا، کافیست با بات به فارسی چت کنید:
-
-```
-شما: سلام
-مینی کلود: درود! امروز چه کاری از دستم برمیاد؟
-
-شما: اسم من رضاست
-مینی کلود: خوشحالم که آشنا شدیم رضا! از این به بعد به اسمت صدات می‌زنم.
-
-شما: امروز خیلی خوشحالم
-مینی کلود: وای چه خوب! خیلی خوشحالم که حالت خوبه. چی باعث این خوشحالی شده؟
-
-شما: هوای تهران چطوره؟
-مینی کلود: وضعیت آب‌وهوای Tehran: صاف، دمای ۲۸ درجه سانتی‌گراد...
-
-شما: خروج
-```
-
-### مفاهیم پایتون استفاده‌شده
-
-| مفهوم | توضیح |
-|---|---|
-| شیء‌گرایی (OOP) | کلاس‌های `ChatBot` و `ChatBotGUI` وضعیت برنامه رو نگه می‌دارن |
-| دیکشنری و لیست | ساختار داده `intents.json` و تاریخچه مکالمه |
-| Regular Expression | استخراج نام کاربر، نرمال‌سازی متن، جمع کردن حروف کشیده |
-| difflib | تطبیق تقریبی جملات کاربر با الگوهای موجود |
-| مدیریت فایل (File I/O) | خواندن `intents.json` و نوشتن لاگ مکالمات |
-| مدیریت خطا (Exception Handling) | مدیریت فایل ناموجود، JSON نامعتبر، قطع اینترنت |
-| ماژول `datetime` | پاسخ‌گویی به سوالات ساعت و تاریخ |
-| ماژول `random` | انتخاب تصادفی از میان چند پاسخ ممکن |
-| کتابخانه `requests` + API خارجی | دریافت آب‌وهوای واقعی و لحظه‌ای از سرویس wttr.in |
-| `tkinter` | ساخت رابط گرافیکی کامل با مدیریت رویداد |
-
-### تست پروژه
-
-```python
-from chatbot import ChatBot
-
-bot = ChatBot()
-print(bot.best_response("سلام"))
-print(bot.best_response("اسم من علی است"))
-print(bot.best_response("ساعت چنده"))
-```
-
-### توسعه‌های آینده
-
-- حافظه‌ی زمینه‌ی مکالمه، تا بات بتونه تصحیح کاربر رو بفهمه (مثلاً «نه، همدان رو گفتم نه تهران»)
-- اتصال به API فیلم/کتاب واقعی به‌جای لیست ثابت
-- پشتیبانی از چندین زبان
+برنامه‌نویسی شیءگرا، ساختارهای داده، JSON، پردازش متن، عبارت‌های منظم، تطبیق تقریبی رشته‌ها، مدیریت فایل و خطا، ارتباط HTTP و ساخت رابط گرافیکی.
 
 ### مجوز
 
-این پروژه تحت مجوز [MIT](LICENSE) منتشر شده است.
+این پروژه تحت مجوز MIT منتشر شده است.
 
 ### نویسنده
 
