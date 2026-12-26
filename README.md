@@ -22,7 +22,7 @@ Mini Claude receives Persian messages, normalizes the text, matches user input a
 - Weather lookup through wttr.in
 - Basic emotion-oriented responses
 - Tkinter graphical interface and command-line interface
-- Conversation logging
+- Conversation logging to a local text file (excluded from Git)
 
 ## Concepts demonstrated
 
@@ -44,7 +44,14 @@ mini-claude-chatbot/
 ├── text_processor.py
 ├── logger.py
 ├── intents.json
+├── tests/
+│   └── test_chatbot.py
+├── .github/
+│   └── workflows/
+│       └── python-ci.yml
+├── .gitignore
 ├── requirements.txt
+├── requirements-dev.txt
 ├── LICENSE
 └── README.md
 ```
@@ -103,6 +110,10 @@ You: اسم من رضاست
 Mini Claude: خوشحالم که آشنا شدیم رضا!
 ```
 
+## Privacy note
+
+Conversation messages are written to a local `conversation_log.txt` file. The log is not encrypted, so avoid entering sensitive personal information. The file is excluded from Git by `.gitignore`.
+
 ## Limitations and possible improvements
 
 This is a rule-based educational project, not a generative AI assistant. Its responses depend on the intents and patterns defined in the project data.
@@ -138,7 +149,7 @@ Mahyar Shahlou
 - دریافت وضعیت آب‌وهوا از wttr.in
 - پاسخ‌های ساده مبتنی بر تشخیص احساسات
 - رابط گرافیکی Tkinter و نسخه خط فرمان
-- ثبت تاریخچه مکالمات
+- ثبت محلی تاریخچه مکالمات در فایل متنی (این فایل در Git ذخیره نمی‌شود)
 
 ### نصب و اجرا
 
@@ -163,6 +174,10 @@ python gui.py
 ```bash
 python main.py
 ```
+
+### نکته حریم خصوصی
+
+پیام‌های مکالمه در فایل محلی `conversation_log.txt` به‌صورت متن ساده ذخیره می‌شوند و رمزگذاری نشده‌اند؛ بنابراین اطلاعات حساس را وارد نکنید. این فایل با `.gitignore` از مخزن Git خارج شده است.
 
 ### مفاهیم استفاده‌شده
 
